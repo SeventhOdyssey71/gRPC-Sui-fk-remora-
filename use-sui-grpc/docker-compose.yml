@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  sui-node:
+    image: mysten/sui-node:mainnet
+    container_name: sui-fullnode
+    restart: unless-stopped
+    ports:
+      - "9000:9000"   # JSON-RPC
+      - "9184:9184"   # Metrics
+      - "8080:8080"   # P2P
+    volumes:
+      - ./fullnode.yaml:/opt/sui/config/fullnode.yaml
+      - ./genesis.blob:/opt/sui/config/genesis.blob
+      - sui-db:/opt/sui/db
+    command: ["sui-node", "--config-path", "/opt/sui/config/fullnode.yaml"]
+    environment:
+      - RUST_LOG=info
+      - RUST_BACKTRACE=1
+
+volumes:
+  sui-db:

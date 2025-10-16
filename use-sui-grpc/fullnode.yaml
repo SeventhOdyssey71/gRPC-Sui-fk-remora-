@@ -1,0 +1,44 @@
+# Sui Full Node Configuration with gRPC enabled
+db-path: "./suidb"
+network-address: "/ip4/0.0.0.0/tcp/8080/http"
+metrics-address: "0.0.0.0:9184"
+json-rpc-address: "0.0.0.0:9000"
+
+# Enable gRPC server
+grpc-load-shed: ~
+grpc-concurrency-limit: ~
+rpc-server:
+  rpc-request-timeout-ms: 60000
+  batch-request-limit: 1000
+  request-buffer-size: 1200
+  response-buffer-size: 1200
+
+# Enable indexing for gRPC APIs
+enable-index-processing: true
+
+# Genesis configuration
+genesis:
+  genesis-file-location: "./genesis.blob"
+
+# Authority store pruning
+authority-store-pruning-config:
+  num-latest-epoch-dbs-to-retain: 3
+  epoch-db-pruning-period-secs: 3600
+  num-epochs-to-retain: 0
+  max-checkpoints-in-batch: 10
+  max-transactions-in-batch: 1000
+  use-range-deletion: true
+
+# Enable various indexing features
+indexed-store-config:
+  rpc-enabled: true
+
+# Network configuration
+p2p-config:
+  seed-peers: []
+  external-address: ~
+
+# Checkpoint sync
+checkpoint-executor-config:
+  checkpoint-execution-max-concurrency: 200
+  local-execution-timeout-sec: 30

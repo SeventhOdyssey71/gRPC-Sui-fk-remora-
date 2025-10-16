@@ -1,0 +1,16 @@
+src/
+examples/
+.git/
+.gitignore
+tsconfig.json
+*.tsbuildinfo
+node_modules/
+.env
+.env.*
+*.log
+coverage/
+.nyc_output/
+.DS_Store
+Thumbs.db
+dist/src/lib/
+dist/examples/
